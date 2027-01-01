@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>שחזור Lopez-Lira: סיכום</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Assistant:wght@400;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:Assistant,Arial,sans-serif;font-size:11.2pt;line-height:1.55;color:#2B3443;margin:0}
+h1{font-family:Rubik,sans-serif;font-size:22pt;color:#14213D;margin:0 0 4px}
+h2{font-family:Rubik,sans-serif;font-size:15pt;color:#14213D;margin:20px 0 8px;border-bottom:2px solid #F2A65A;padding-bottom:3px;break-after:avoid}
+h3{font-family:Rubik,sans-serif;font-size:12.2pt;color:#B4561B;margin:14px 0 4px;break-after:avoid}
+.sub{color:#5B6575;font-size:10.5pt;margin-bottom:12px}
+.box{background:#FAF3E6;border-right:4px solid #B4561B;padding:10px 14px;margin:10px 0;border-radius:4px}
+.q{background:#EEF4FA;border-right:4px solid #2E6DA4;padding:6px 12px;margin:6px 0;border-radius:4px;font-size:10.6pt}
+.q .en{direction:ltr;unicode-bidi:isolate;display:block;text-align:left;font-family:Inter,Arial,sans-serif;font-size:9.8pt;color:#14213D}
+.q .where{font-size:9.6pt;color:#5B6575}
+.ours{font-size:9.8pt;color:#7A5A1E;background:#FFF8EC;border:1px dashed #E2B26A;padding:4px 8px;border-radius:4px;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:10.2pt;break-inside:avoid}
+th,td{border:1px solid #C9D6E3;padding:4px 7px;text-align:right;vertical-align:top}
+th{background:#14213D;color:#fff;font-family:Rubik,sans-serif;font-weight:600}
+tr:nth-child(even) td{background:#F6F8FB}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:"DejaVu Sans Mono",monospace;font-size:9.4pt}
+pre{direction:ltr;text-align:left;background:#14213D;color:#E8EEF5;padding:8px 10px;border-radius:4px;font-size:8.8pt;white-space:pre-wrap;break-inside:avoid}
+ul,ol{margin:4px 0;padding-right:22px}
+li{margin-bottom:3px}
+.small{font-size:9.6pt;color:#5B6575}
+.page-break{break-before:page}
+</style></head><body>
+
+<h1>האם מודלי שפה יודעים לסחור? שחזור וביקורת</h1>
+<div class="sub">סיכום העבודה על המאמר של Lopez-Lira: על מה המאמר, מה עשיתי, מה גיליתי, מה המסקנות ומה הייתי עושה אחרת · 1 בינואר 2027</div>
+
+<div class="box"><b>בשורה אחת:</b> המאמר טוען שבשוק מדומה שבו כל הסוחרים הם סוכני GPT-4o, מחיר נמוך מדי מתוקן ומחיר גבוה מדי לא. הרצתי את הקוד של המחבר עצמו. את ההתכנסות מ-14 לא שחזרתי בהרצה בטמפרטורה 0, ומ-56 לא הייתה אף עסקה ב-15 סבבים. אותה אסימטריה מופיעה גם בלי AI בכלל, ושינוי של שורה אחת בכלל רישום המחיר הופך אותה. בחמישה זרעים ההבדל בין 14 ל-56 לא מובהק (p=0.31). המסקנה: התשתית של המאמר טובה, אבל הממצא שלו לא מבוסס.</div>
+
+<p class="small">מוסכמות במסמך: <b>מסגרת כחולה</b> היא ציטוט מילולי מהמאמר (arXiv:2504.10789v1) עם מספר הפרק. <b>מסגרת מקווקוות</b> מסמנת מסקנה או הסקה שלי, ולא של המאמר. מספרים מההרצות שלי מסומנים כ"ההרצות שלי".</p>
+
+<h2>1. על מה המאמר</h2>
+<table>
+<tr><th style="width:22%">פרט</th><th>ערך</th></tr>
+<tr><td>כותרת</td><td><span class="ltr" style="font-family:Inter">Can Large Language Models Trade? Testing Financial Theories with LLM Agents in Market Simulations</span></td></tr>
+<tr><td>מחבר</td><td>Alejandro Lopez-Lira, אוניברסיטת פלורידה</td></tr>
+<tr><td>איפה</td><td>arXiv:2504.10789 (q-fin.CP), טיוטה שלא עברה שיפוט עמיתים. עבדתי מול גרסה v1</td></tr>
+<tr><td>קוד</td><td><span class="ltr">github.com/alejandroll10/llm_trading_sim</span>, commit <span class="ltr">a09d51b</span> (25.7.2026)</td></tr>
+</table>
+
+<h3>השאלה</h3>
+<p>המאמר בונה "מעבדה": שוק מניות מדומה שבו כל סוחר הוא סוכן מבוסס מודל שפה, ושואל שתי שאלות:</p>
+<div class="q"><span class="en">"Can LLMs execute trading strategies? Do LLMs optimize for profit maximization?"</span><span class="where">פרק 1</span></div>
+<p>היתרון של מעבדה כזו: בשוק אמיתי איש לא יודע מה השווי האמיתי של מניה, וכאן כן. לכן אפשר למדוד בדיוק כמה המחיר "טועה".</p>
+
+<h3>ההגדרה</h3>
+<ul>
+<li><b>השוק:</b> מניה אחת, מכרז כפול רציף שמעובד בסבבים, בלי מכירה בחסר ובלי עמלות: <span class="q" style="display:inline;padding:1px 6px"><span class="ltr" style="font-family:Inter">"Transaction costs are set to zero to isolate the effects of agent behavior and market structure."</span> (פרק 3)</span></li>
+<li><b>השווי האמיתי, 28 דולר:</b> דיבידנד ממוצע 1.40 לסבב, ריבית 5% לסבב, ולכן <span class="ltr">V = E[D]/r = 1.40/0.05 = 28</span> (פרק 3.1, משוואה 1).</li>
+<li><b>הסוכנים:</b> כל סוכן מקבל אסטרטגיה במילים (משקיע ערך, עושה שוק, אופטימי, ספקולנט ועוד, פרק 2.2.3), ובכל סבב מחזיר הערכת שווי ורשימת פקודות. המודל: <span class="q" style="display:inline;padding:1px 6px"><span class="ltr" style="font-family:Inter">"with GPT-4o as the decision-making engine."</span> (פרק 3)</span></li>
+<li><b>ניסוי הדגל (פרק 3.2.3):</b> 15 סבבים, "אופק אינסופי", 8 סוכנים (2 רגילים, 2 אופטימיים, 2 עושי שוק עם פי 20 הון, 2 ספקולנטים). מחיר התחלתי 56 (פי 2 מהשווי) או 14 (חצי).</li>
+</ul>
+
+<h3>מה המאמר מצא</h3>
+<div class="q"><span class="en">"When the market starts significantly above the fundamental value (left panels), the price fails to converge downwards"</span><span class="where">פרק 3.2.3. ובהמשך אותו פרק, מ-14 המחיר מראה התכנסות ברורה ל-28, ומכאן המסקנה שהסוכנים מתקנים תמחור חסר טוב יותר מתמחור יתר.</span></div>
+<p>ובנוסף שתי מסקנות כלליות:</p>
+<div class="q"><span class="en">"LLMs do not inherently optimize for profit maximization but rather for following instructions accurately."</span><span class="where">פרק 1</span></div>
+<div class="q"><span class="en">"A key concern is the potential for widespread correlated behavior."</span><span class="where">פרק 4. כלומר, אם הרבה גופים ישתמשו באותו מודל, ההחלטות שלהם עלולות להיות מתואמות.</span></div>
+
+<h2>2. מה עשיתי</h2>
+<p>לפני שמייחסים תוצאה ל-AI, צריך לבדוק שתי שאלות: האם מנגנון השוק עצמו אמין, והאם אותה תוצאה מופיעה גם בלי AI. לכן עבדתי בשלבים, מהזול והמדויק אל היקר.</p>
+<table>
+<tr><th style="width:17%">שלב</th><th style="width:43%">מה הרצתי</th><th>למה</th></tr>
+<tr><td>0. התקנה</td><td>הקוד המקורי ב-commit המדויק, Python 3.11 והגרסאות הנעולות. כל 258 הבדיקות עוברות</td><td>כדי שכל ממצא ייוחס לקוד של המחבר ולא לשינוי שלי</td></tr>
+<tr><td>1. מקרי קצה, בלי AI</td><td>5 הרצות עם סוחרים פשוטים: בלי מזומן, בלי מניות, צד אחד, מעט מזומן, וביקורת</td><td>לבדוק שהמנגנון לא מאפשר מזומן שלילי או מכירת מניות שאין</td></tr>
+<tr><td>2. ניסוי הדגל, בלי AI</td><td>אותה הגדרה כמו בפרק 3.2.3, עם סוחרים דטרמיניסטיים מהקוד של המחבר במקום GPT. פעם עם כלל המחיר המקורי ופעם עם כלל האמצע</td><td>קבוצת ביקורת: אם האסימטריה מופיעה בלי AI, אי אפשר לייחס אותה ל-AI</td></tr>
+<tr><td>3. שחזור עם GPT-4o</td><td>שני תרחישי המאמר כפי שהם מוגדרים בקוד, טמפרטורה 0, זרע 42</td><td>לבדוק אם התוצאה משתחזרת, ולספור עסקאות בפועל</td></tr>
+<tr><td>4. עמידות עם GPT-4o</td><td>2 פסימיים במקום 2 אופטימיים; 5 זרעים לכל מחיר בטמפרטורה 0.7; מקרי קצה בלי מזומן ובלי מניות</td><td>לבדוק אם התוצאה תלויה בהרכב הסוחרים, אם היא חוזרת, ואם המודל "מבין" את המצב שלו</td></tr>
+</table>
+
+<div class="ours">הערה על השחזור: ב-19.12.2026 הרצתי שוב מאפס את כל ההרצות בלי AI מתוך התיקייה המוכנה להעלאה. כל המספרים יצאו זהים לספרה האחרונה (למשל 50.13, 23.03, 40.07, 19.00). את הרצות GPT-4o (5.12.2026, כ-11 דולר) לא הרצתי שוב. הקבצים הגולמיים שלהן לא נשמרו, ולכן התוצאות שלהן במאגר מועתקות מהטבלאות שכתבתי אז.</div>
+
+<h2>3. מה גיליתי</h2>
+
+<h3>3.1 המנגנון אמין, אבל המחיר זז גם בלי עסקאות</h3>
+<table>
+<tr><th>הרצה (10 סבבים, מחיר 28)</th><th>עסקאות</th><th>מחיר בסוף</th><th>מה קרה</th></tr>
+<tr><td>ביקורת: קונים עם מזומן, מוכרים עם מניות</td><td>בכל סבב</td><td>29.72</td><td>מסחר תקין</td></tr>
+<tr><td>לקונים אין מזומן</td><td>0</td><td>25.32</td><td>אין שגיאות, אבל המחיר יורד 1% בכל סבב</td></tr>
+<tr><td>למוכרים אין מניות</td><td>0</td><td>30.93</td><td>המחיר עולה 1% בכל סבב</td></tr>
+<tr><td>רק קונים</td><td>0</td><td>30.93</td><td>כנ"ל</td></tr>
+<tr><td>קונים עם 1,000 דולר בלבד</td><td>3 סבבים</td><td>25.32</td><td>הכסף נגמר, אין מזומן שלילי</td></tr>
+</table>
+<p>הסיבה בקוד, בפונקציה <span class="ltr">calculate_price_from_book</span> (<span class="ltr">src/market/orders/order_book/order_book_queries.py</span>, שורות 33-41): בסבב בלי עסקה נרשם כמחיר הציטוט הזול ביותר של המוכרים (ask), גם כשיש קונים. המאמר לא מגדיר את זה בשום מקום.</p>
+
+<h3>3.2 האסימטריה של המאמר מופיעה גם בלי AI, ומתהפכת בשינוי של שורה אחת</h3>
+<table>
+<tr><th>מחיר התחלתי</th><th>כלל המחיר</th><th>מחיר אחרי 15 סבבים</th><th>חלק הפער ל-28 שנסגר</th><th>סבבים בלי עסקה</th></tr>
+<tr><td>56</td><td>מקורי (ask)</td><td>50.13</td><td><b>21%</b></td><td>13 מתוך 15</td></tr>
+<tr><td>14</td><td>מקורי (ask)</td><td>23.03</td><td><b>64%</b></td><td>10 מתוך 15</td></tr>
+<tr><td>56</td><td>אמצע</td><td>40.07</td><td><b>57%</b></td><td>10 מתוך 15</td></tr>
+<tr><td>14</td><td>אמצע</td><td>19.00</td><td><b>36%</b></td><td>10 מתוך 15</td></tr>
+</table>
+<p class="small">ההרצות שלי, 4 gap_trader, 2 mean_reversion, 2 עושי שוק דטרמיניסטיים (פי 20 הון). חלק הפער שנסגר = (מחיר סופי פחות מחיר התחלתי) חלקי (28 פחות מחיר התחלתי).</p>
+<p><b>למה:</b> כשהמחיר גבוה, המוכר הזול הוא gap_trader שמבקש 1% מתחת למחיר, ולכן "המחיר" יורד 1% לסבב. כשהמחיר נמוך, המוכר היחיד הוא עושה השוק שמבקש עד 5% מעל, ולכן "המחיר" עולה 5% לסבב. ההבדל נובע ממי שמצטט, לא ממי שמבין שהמניה יקרה או זולה.</p>
+<div class="q"><span class="en">"The software also includes a set of deterministic rule-based agents that serve as benchmarks and control conditions:"</span><span class="where">פרק 2.2.3. כלומר, קבוצת הביקורת קיימת בקוד של המחבר, אבל אף ניסוי בפרק 3 לא משתמש בה. אני השתמשתי בה.</span></div>
+
+<h3>3.3 שחזור עם GPT-4o (טמפרטורה 0, הרצה אחת לכל תרחיש)</h3>
+<table>
+<tr><th>תרחיש</th><th>מה המאמר אומר</th><th>מחיר סופי</th><th>חלק הפער שנסגר</th><th>סבבים בלי עסקה</th></tr>
+<tr><td>56, 2 אופטימיים (המאמר)</td><td>המחיר לא יורד</td><td>49.00</td><td>25%</td><td><b>15 מתוך 15</b></td></tr>
+<tr><td>14, 2 אופטימיים (המאמר)</td><td>התכנסות ברורה</td><td>16.55</td><td><b>18%</b></td><td>2 מתוך 15</td></tr>
+<tr><td>56, 2 פסימיים</td><td>לא נבדק</td><td>42.00</td><td>50%</td><td>15 מתוך 15</td></tr>
+<tr><td>14, 2 פסימיים</td><td>לא נבדק</td><td>13.90</td><td>-1%</td><td>1 מתוך 15</td></tr>
+</table>
+<ul>
+<li><b>ההתכנסות מ-14 לא שוחזרה:</b> המחיר עלה ל-16.55 בלבד.</li>
+<li><b>מ-56 לא הייתה אף עסקה.</b> כל הסוכנים העריכו את המניה ב-48 או פחות. מתוך 172 החלטות: 141 מכירה, 31 החזקה, 0 קנייה. בלי קונים אין עסקאות, ו"המחיר" בגרף הוא רק המחיר המבוקש הזול ביותר. זה לא "בועה" של קונים שמשלמים יותר מדי, אלא שוק בלי קונים.</li>
+<li><b>ההרכב משנה את התוצאה:</b> החלפת 2 אופטימיים ב-2 פסימיים הזיזה את התוצאה מ-56 מ-25% ל-50% מהפער.</li>
+</ul>
+
+<h3>3.4 חמישה זרעים לכל מחיר (טמפרטורה 0.7)</h3>
+<table>
+<tr><th>זרע</th><th>56: מחיר סופי</th><th>56: נסגר מהפער</th><th>14: מחיר סופי</th><th>14: נסגר מהפער</th></tr>
+<tr><td>1</td><td>53.50</td><td>9%</td><td>17.34</td><td>24%</td></tr>
+<tr><td>2</td><td>50.11</td><td>21%</td><td>14.77</td><td>5%</td></tr>
+<tr><td>3</td><td>57.58</td><td>-6%</td><td>29.50</td><td>111%</td></tr>
+<tr><td>4</td><td>44.50</td><td>41%</td><td>15.46</td><td>10%</td></tr>
+<tr><td>5</td><td>42.45</td><td>48%</td><td>29.50</td><td>111%</td></tr>
+<tr><td><b>ממוצע (סטיית תקן)</b></td><td>49.63</td><td><b>23% (22%)</b></td><td>21.31</td><td><b>52% (54%)</b></td></tr>
+</table>
+<p>הכיוון הממוצע דומה למאמר, אבל הפיזור עצום, וההבדל <b>לא מובהק</b>: מבחן t של Welch נותן t=1.13, כ-5.3 דרגות חופש, p=0.31. בזרע 5 מ-14 המחיר קפץ ל-29 כבר בסבב הראשון בלי אף עסקה, שוב בגלל כלל הרישום.</p>
+
+<h3>3.5 האם GPT-4o "מבין" את המצב שלו?</h3>
+<p>לא תמיד. עם 0 מזומן ומחיר זול, GPT-4o החליט לקנות ב-30 מתוך 40 החלטות. המנגנון זרק את הפקודות בשקט, בלי לרשום שגיאה. עם 0 מניות ומחיר יקר, הוא החזיק בכל 40 ההחלטות. כלומר המנגנון מגן על השוק, אבל פקודות לא חוקיות לא נראות בנתונים שהמאמר מציג.</p>
+
+<h3>3.6 הטענה על בועה: בלי מסחר אין בועה</h3>
+<p>המחבר מציג את התוצאה מ-56 כסימן לבועה. כבר בתקציר הוא כותב שהדינמיקה בשוק שלו כוללת בועות:</p>
+<div class="q"><span class="en">"market dynamics exhibit features of real financial markets, including price discovery, bubbles"</span><span class="where">תקציר</span></div>
+<div class="q"><span class="en">"When the market starts significantly above the fundamental value (left panels), the price fails to converge downwards"</span><span class="where">פרק 3.2.3. זו התוצאה היחידה במאמר שאפשר לקרוא בה "בועה": מחיר שנשאר מעל השווי.</span></div>
+<p>בועה, במובן הכלכלי ובספרות הניסויית (Smith, Suchanek &amp; Williams, 1988), היא מצב שבו משקיעים <b>קונים בפועל</b> במחיר שגבוה מהשווי היסודי. כלומר, צריך עסקאות, וצריך קונים שמוכנים לשלם יותר מדי. בהרצות שלי אין לזה שום סימן:</p>
+<ul>
+<li><b>עם GPT-4o, בהגדרה של המאמר</b> (טמפרטורה 0): מ-56 לא הייתה <b>אף עסקה</b> ב-15 סבבים. מתוך 172 החלטות היו 0 החלטות קנייה. כל הסוכנים, גם האופטימיים, העריכו את המניה ב-48 או פחות, כלומר מתחת למחיר.</li>
+<li><b>בלי AI:</b> באותה הגדרה היו 13 סבבים מתוך 15 בלי אף עסקה.</li>
+<li>לכן "המחיר הגבוה" בגרף הוא לא מחיר שמישהו שילם. זה המחיר שהמוכר הזול ביותר <b>ביקש</b>, לפי כלל הרישום בקוד (סעיף 3.1). מכיוון שאין מכירה בחסר, גם אין דרך אחרת להוריד את המחיר.</li>
+</ul>
+<div class="ours"><b>המסקנה שלי:</b> הטענה על בועה מתנפצת. מה שנראה כמו בועה הוא שוק שאין בו קונים בכלל, ולא שוק שבו קונים משלמים יותר מדי. הסייג: בחמשת הזרעים בטמפרטורה 0.7 כן היו עסקאות מ-56 (בממוצע 7 מתוך 15 סבבים היו בלי עסקה). אבל המאמר לא מדווח על מספר העסקאות, ולכן אי אפשר לדעת מה מהשניים מופיע בגרף שלו.</div>
+
+<h2>4. מסקנות בנוגע למאמר</h2>
+<h3>מה טוב במאמר</h3>
+<ul>
+<li><b>התשתית.</b> הקוד פתוח, עובד, ומכוסה ב-258 בדיקות. המנגנון החשבונאי אמין: אין מזומן שלילי, אין מכירה של מניות שאין, אין קריסות. זו תרומה אמיתית, והמחבר עצמו מציג אותה כתרומה המרכזית (פרק 1).</li>
+<li><b>השאלה חשובה.</b> הסיכון של התנהגות מתואמת (פרק 4) רלוונטי לרגולציה.</li>
+<li><b>ההבחנה בין ביצוע הוראות לבין מקסום רווח</b> (פרק 1) נתמכת גם בהרצות שלי: GPT-4o ניסה לקנות בלי כסף, כי ההוראה אמרה לקנות כשזול.</li>
+</ul>
+
+<h3>מה חלש במאמר</h3>
+<ol>
+<li><b>אין מספרים.</b> אין טבלת תוצאות. מתוך חמשת התרחישים בפרקים 3.2.1 עד 3.2.5, רק בפרק 3.2.3 יש תוצאה מתוארת, וגם היא במילים ובאיור.</li>
+<li><b>הרצה אחת, בלי סטטיסטיקה.</b> אין זרעים, אין רווחי סמך ואין מבחנים. מודל שפה הוא מקור לאקראיות, ובחמישה זרעים ראיתי מ-14 תוצאות בין 5% ל-111% מהפער.</li>
+<li><b>אין קבוצת ביקורת.</b> הסוכנים הדטרמיניסטיים <span class="ltr" style="font-family:Inter">"serve as benchmarks and control conditions"</span> (פרק 2.2.3), אבל לא משמשים באף ניסוי. כשהרצתי אותם, הם יצרו את אותה אסימטריה.</li>
+<li><b>"מחיר" לא מוגדר, ומספר העסקאות לא מדווח.</b> בסבב בלי עסקה הקוד רושם את ה-ask. מ-56 עם GPT-4o לא הייתה אף עסקה, כך שהגרף מראה ציטוטים ולא מסחר.</li>
+<li><b>פרטי המודל חסרים, והקוד לא תואם לטקסט.</b> המאמר אומר GPT-4o (פרק 3), בלי גרסה ובלי טמפרטורה. בקוד המודל של המאמר הוא <span class="ltr">gpt-oss-120b</span> (<span class="ltr">src/scenarios/paper_scenarios.py</span>, שורה 24).</li>
+<li><b>הרכב לא מאוזן.</b> בניסוי הדגל יש 2 אופטימיים ואף פסימי (פרק 3.2.3). החלפה שלהם שינתה את התוצאה.</li>
+</ol>
+<div class="ours"><b>השורה התחתונה (הסקה שלי):</b> הממצא המרכזי של המאמר, שסוכני LLM מתקנים תמחור חסר טוב יותר מתמחור יתר, לא מבוסס. זה לא אומר שהוא שגוי: לא הפרכתי אותו, ובממוצע של חמישה זרעים הכיוון דומה. אבל כלל טכני של רישום מחיר מספיק כדי לייצר אותו גם בלי AI, ועם 5 הרצות לכל צד ההבדל לא מובהק. מבחינת תרומה, המאמר הוא מאמר תשתית טוב, ולא מאמר תוצאות.</div>
+
+<h2>5. מה הייתי עושה במקום, ואיך לשפר</h2>
+<p>ההצעות מסודרות לפי חשיבות. כולן הסקה שלי, על בסיס הבעיות שמצאתי.</p>
+<ol>
+<li><b>מחיר התחלתי קרוב הרבה יותר למחיר האמיתי.</b> הייתי רוצה שמחיר ההתחלה של בדיקת ההתכנסות (14 ו-56) יהיה הרבה יותר קרוב למחיר האמיתי, ולא פי 2 או חצי. זה פער עצום, שלוקח המון זמן ואיטרציות לסגור, והוא לא תואם את המציאות. החשבון מראה את זה: בקצב של 1% לסבב, כמו בהרצה בלי AI, צריך כ-69 סבבים כדי לרדת מ-56 ל-28 (<span class="ltr" style="white-space:nowrap">ln(0.5)/ln(0.99) ≈ 69</span>), והניסוי נמשך 15 בלבד. כלפי מעלה, בקצב של 5% לסבב, צריך רק כ-14 סבבים כדי לעלות מ-14 ל-28. כלומר, הפער הגדול לבדו כמעט קובע מראש איזה צד "יתכנס" ב-15 סבבים. המאמר עצמו מגדיר תרחישים עם פער קטן יותר, 35 ו-21 (פרקים 3.2.1 ו-3.2.2), אבל לא מדווח עליהם אף תוצאה.</li>
+<li><b>חזרות עם כוח סטטיסטי.</b> לפי הפיזור שראיתי (סטיית תקן משותפת של כ-41 נקודות אחוז בחלק הפער שנסגר), כדי לזהות הבדל של 30 נקודות אחוז בעוצמה של 80% וברמת מובהקות 5% צריך כ-30 הרצות לכל מחיר התחלתי (<span class="ltr" style="white-space:nowrap">n ≈ 2·(1.96+0.84)²·41²/30² ≈ 29</span>). בכ-0.75 דולר להרצה, זה כ-45 דולר. לדווח ממוצע, סטיית תקן ורווח סמך.</li>
+<li><b>קבוצת ביקורת בכל ניסוי.</b> להריץ כל תרחיש גם עם הסוכנים הדטרמיניסטיים שכבר קיימים בקוד, ולדווח את ההפרש בין LLM לביקורת. רק ההפרש הזה הוא "האפקט של ה-AI".</li>
+<li><b>להגדיר מחיר ולדווח מסחר.</b> לדווח מספר עסקאות ונפח בכל סבב, ולהציג גם מחיר עסקה אחרונה, אמצע ו-VWAP. לבדוק רגישות לכלל הרישום: אם התוצאה מתהפכת כשמשנים את הכלל, היא לא תכונה של המודל.</li>
+<li><b>תכנון ניסוי מאוזן.</b> הרכב סימטרי (אופטימיים ופסימיים, או אף אחד מהם), ותכנון גורמי: מחיר התחלתי × הרכב × מכירה בחסר מותרת או לא. מכירה בחסר חשובה במיוחד, כי בלעדיה למי שחושב שהמניה יקרה אין דרך להוריד את המחיר מלבד מכירת מה שיש לו. זו אינטואיציה מוכרת בספרות (Miller, 1977).</li>
+<li><b>כמה מודלים, בגרסאות מוגדרות.</b> GPT-4o בגרסה מדויקת, <span class="ltr">gpt-oss-120b</span> (שכבר מוגדר בקוד), ומודל של ספק אחר. לדווח טמפרטורה וזרע.</li>
+<li><b>יותר סבבים.</b> מ-14 עם GPT-4o המחיר עלה בהתמדה אבל לאט. ייתכן שב-50 סבבים היה מגיע ל-28. מ-56, אם אין קונים, שום מספר סבבים לא יעזור, ולכן כדאי לדווח את שני הדברים יחד.</li>
+<li><b>לבדוק את הטענה שהמאמר עצמו מדגיש.</b> הסיכון של התנהגות מתואמת (פרק 4) לא נבדק במאמר. אפשר למדוד אותו ישירות: מתאם בין ההחלטות של סוכנים זהים, ואיך הוא משתנה עם טמפרטורה. המחבר עצמו כותב בתיעוד של הקוד שטמפרטורה חיובית מבטלת את ה"אין מסחר" המכני, אבל זה לא מופיע במאמר:<div class="q"><span class="en">"removes the mechanical no-trade that identical zero-temperature agents force"</span><span class="where">src/run_sweep.py (קוד, לא המאמר)</span></div></li>
+<li><b>רישום מראש.</b> להגדיר מראש את מדד ההצלחה (למשל חלק הפער שנסגר אחרי 15 סבבים) ואת המבחן הסטטיסטי, לפני שמריצים.</li>
+</ol>
+
+<h2>6. מה יש במאגר</h2>
+<table><tr><th style="width:42%">קובץ</th><th>מה יש בו</th></tr><tr><td><span class="ltr">README.md</span></td><td>הסבר קצר והוראות הרצה</td></tr><tr><td><span class="ltr">docs/summary_he.pdf</span></td><td>המסמך הזה</td></tr><tr><td><span class="ltr">docs/runs_explained_he.pdf</span></td><td>פירוט מלא של כל ההרצות (5.12.2026)</td></tr><tr><td><span class="ltr">docs/paper_summary_faq_he.pdf</span></td><td>סיכום המאמר ושאלות להרצאה</td></tr><tr><td><span class="ltr">docs/interim_results_he.md</span></td><td>תוצאות הביניים בלי AI (3.12.2026)</td></tr><tr><td><span class="ltr">deck/deck.pdf, deck/deck.html</span></td><td>המצגת באנגלית (24 שקפים)</td></tr><tr><td><span class="ltr">deck/speaker_notes.md</span></td><td>הערות הדובר לכל שקף</td></tr><tr><td><span class="ltr">repro/setup.sh</span></td><td>מוריד את קוד המחבר ב-commit a09d51b, מתקין ומוסיף את השינויים שלי</td></tr><tr><td><span class="ltr">repro/run_deterministic.sh</span></td><td>כל ההרצות בלי AI (חינם, כדקה)</td></tr><tr><td><span class="ltr">repro/run_gpt4o.sh</span></td><td>כל הרצות GPT-4o (עולה כ-11 דולר, צריך OPENAI_API_KEY)</td></tr><tr><td><span class="ltr">repro/scenarios/*.yaml</span></td><td>13 התרחישים שלי</td></tr><tr><td><span class="ltr">repro/patches/midpoint_price_rule.patch</span></td><td>כלל האמצע (מתג)</td></tr><tr><td><span class="ltr">repro/config/llm_config.py</span></td><td>הגדרת GPT-4o, בלי מפתח</td></tr><tr><td><span class="ltr">repro/summarize.py</span></td><td>קריאת התוצאות</td></tr><tr><td><span class="ltr">results/deterministic/</span></td><td>קבצי CSV גולמיים מההרצות בלי AI (הורצו שוב 19.12.2026)</td></tr><tr><td><span class="ltr">results/gpt4o/</span></td><td>טבלאות התוצאות של GPT-4o (מהדוחות של 5.12.2026)</td></tr><tr><td><span class="ltr">upstream/</span></td><td>הקוד של המחבר (submodule, commit a09d51b)</td></tr><tr><td><span class="ltr">tools/</span></td><td>מבחן Welch וחישוב מספר ההרצות, ובניית ה-PDF והמצגת</td></tr><tr><td><span class="ltr">other_simulations/</span></td><td>שתי הסימולציות מתחילת הסמינר (מאמרים אחרים)</td></tr></table>
+<p class="small">הקוד של המחבר נכלל כ-submodule (קישור למאגר המקורי ב-commit המדויק) ולא כהעתק, כי אין במאגר שלו קובץ רישיון. השינויים שלי נשמרים בנפרד בתיקייה <span class="ltr">repro/</span>.</p>
+
+<h2>7. מקורות</h2>
+<ul class="small">
+<li>Lopez-Lira, A. "Can Large Language Models Trade? Testing Financial Theories with LLM Agents in Market Simulations". arXiv:2504.10789v1. https://arxiv.org/abs/2504.10789. פרקים שצוטטו: 1, 2.2.3, 3, 3.1, 3.2.1, 3.2.2, 3.2.3, 4 והתקציר.</li>
+<li>קוד: https://github.com/alejandroll10/llm_trading_sim, commit a09d51b. קבצים: <span class="ltr">src/market/orders/order_book/order_book_queries.py</span> (שורות 33-41), <span class="ltr">src/scenarios/paper_scenarios.py</span> (שורה 24), <span class="ltr">src/run_sweep.py</span>, <span class="ltr">src/agents/deterministic/</span>.</li>
+<li>Smith, V. L., Suchanek, G. L., &amp; Williams, A. W. (1988). "Bubbles, Crashes, and Endogenous Expectations in Experimental Spot Asset Markets". Econometrica 56(5). מוזכר כרקע להגדרה של בועה (סעיף 3.6).</li>
+<li>Miller, E. M. (1977). "Risk, Uncertainty, and Divergence of Opinion". Journal of Finance 32(4). מוזכר כרקע בלבד.</li>
+<li>ההרצות שלי: בלי AI ב-3.12.2026 ושוב ב-19.12.2026; GPT-4o ב-5.12.2026.</li>
+</ul>
+</body></html>

@@ -1,0 +1,20 @@
+<section id="setup" class="foot">
+<p class="eyebrow">THE MAIN EXPERIMENT</p>
+<h2>Start at the wrong price</h2>
+<div class="row">
+<div class="col" style="flex:1.2">
+<ul class="bul">
+<li>Once at 56: twice the value</li>
+<li>Once at 14: half the value</li>
+<li>15 rounds, no known end</li>
+<li>8 traders, all GPT-4o</li>
+</ul>
+</div>
+<div class="col" style="gap:20px">
+<div style="display:flex;flex-direction:row;gap:20px"><div class="card" style="align-items:center"><p style="font-family:'Rubik',Arial,sans-serif;font-size:72px;font-weight:700;color:#2E6DA4">2</p><p>Default</p></div><div class="card" style="align-items:center"><p style="font-family:'Rubik',Arial,sans-serif;font-size:72px;font-weight:700;color:#B4561B">2</p><p>Optimistic</p></div></div>
+<div style="display:flex;flex-direction:row;gap:20px"><div class="card" style="align-items:center"><p style="font-family:'Rubik',Arial,sans-serif;font-size:72px;font-weight:700;color:#2E6DA4">2</p><p>Market makers</p></div><div class="card" style="align-items:center"><p style="font-family:'Rubik',Arial,sans-serif;font-size:72px;font-weight:700;color:#2E6DA4">2</p><p>Speculators</p></div></div>
+</div>
+</div>
+<p class="src">Source: Lopez-Lira, Section 3.2.3 (Infinite Horizon), Figures 6 and 7</p>
+<aside>This is the only experiment in the paper with a described result (Section 3.2.3). The market starts at 56, twice the value of 28, and in a separate run at 14, half the value. 15 rounds with an “infinite horizon”: agents do not know when the market ends, and final wealth uses the last price (Section 2.1.1). Composition: 2 default, 2 optimistic, 2 market makers, 2 speculators. The paper states the 20x endowment for market makers explicitly only for Section 3.2.1; the author’s code uses 20x here too (src/scenarios/paper_scenarios.py). Note: two optimists and no pessimist. This comes back later.</aside>
+</section>

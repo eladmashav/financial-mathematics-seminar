@@ -1,0 +1,11 @@
+<section id="plan" class="foot">
+<p class="eyebrow">WHAT WE RAN, AND WHY</p>
+<h2>Three stages, in this order</h2>
+<div class="cards">
+<div class="card fade-in" style="--i:0"><p class="pill">Stage 1</p><h3>Control: no AI</h3><p>Same market, rule-based traders from the code. Edge cases, 56 and 14, two price rules</p><p class="label" style="color:#2E6DA4;font-weight:700">The control the paper lacks</p></div>
+<div class="card fade-in" style="--i:1"><p class="pill">Stage 2</p><h3>Replicate with GPT-4o</h3><p>The paper’s 56 and 14 runs, as defined in the code</p><p class="label" style="color:#2E6DA4;font-weight:700">Same result?</p></div>
+<div class="card fade-in" style="--i:2"><p class="pill">Stage 3</p><h3>Robustness with GPT-4o</h3><p>Five seeds; two pessimists instead of two optimists</p><p class="label" style="color:#2E6DA4;font-weight:700">Does it hold up?</p></div>
+</div>
+<p class="src">Paper, Section 2.2.3: rule-based agents “serve as benchmarks and control conditions”. Code: github.com/alejandroll10/llm_trading_sim, commit a09d51b; gpt-4o-2024-11-20</p>
+<aside>Why this order. Stage 1 is a control group: the same market, with the same rounds, endowments and matching, but the traders are simple rule-based agents that already exist in the author’s code, with no AI at all. The paper itself says these agents “serve as benchmarks and control conditions” (Section 2.2.3), but none of its reported experiments uses them. If a result appears even without AI, it cannot be credited to the AI. Stage 1 also checks that the mechanism does not break (edge cases) and how the price is recorded when nobody trades. Stage 2 replicates the paper’s main experiment (Section 3.2.3: start at 56 and at 14, 15 rounds, 2 default, 2 optimistic, 2 market makers, 2 speculators) with GPT-4o (gpt-4o-2024-11-20). Stage 3 asks whether the GPT-4o result holds up: five seeds at temperature 0.7 to see the spread between runs, and two pessimists instead of the two optimists to see whether the trader mix drives the result. This is also the order in which we actually ran things: the rule-based runs need no API key.</aside>
+</section>

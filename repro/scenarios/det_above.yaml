@@ -1,0 +1,11 @@
+name: det_above
+description: "Deterministic baseline of the paper's infinite-horizon test, start 56.0"
+parameters:
+  NUM_ROUNDS: 15
+  INFINITE_ROUNDS: true
+  INITIAL_PRICE: 56.0
+  AGENT_PARAMS:
+    allow_short_selling: false
+    agent_composition: {gap_trader: 4, mean_reversion: 2, deterministic_market_maker: 2}
+    type_specific_params:
+      deterministic_market_maker: {initial_cash: 20000000.0, initial_shares: 200000}

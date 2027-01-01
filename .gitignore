@@ -1,0 +1,7 @@
+# The author's simulator is cloned here by repro/setup.sh (not redistributed: upstream has no license file)
+# upstream/ is a git submodule (the author's simulator at commit a09d51b)
+.env
+*.env
+__pycache__/
+*.pyc
+.venv/

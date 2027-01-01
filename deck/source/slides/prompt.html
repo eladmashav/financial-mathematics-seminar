@@ -1,0 +1,29 @@
+<section id="prompt" class="alt foot">
+<p class="eyebrow">HOW IT WORKS · THE DECISION</p>
+<h2>What GPT sees, and what it answers</h2>
+<div class="row" style="gap:36px">
+<div class="card" style="flex:1">
+<h3>In: market state</h3>
+<ul class="bul" style="font-size:30px;padding-left:36px">
+<li style="margin-bottom:8px">Last price and round</li>
+<li style="margin-bottom:8px">The order book</li>
+<li style="margin-bottom:8px">My cash and shares</li>
+<li style="margin-bottom:8px">Last 5 rounds of history</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" style="background:#14213D;width:72px;height:36px"></x-shape>
+<div style="background:#14213D;border-radius:24px;padding:40px 36px;display:flex;flex-direction:column;align-items:center;gap:12px;width:260px">
+<x-icon name="Lightbulb" style="color:#F2A65A;width:96px;height:96px"></x-icon>
+<p style="font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:700;color:#FAF7F0">GPT-4o</p>
+</div>
+<x-shape kind="arrow-right" style="background:#14213D;width:72px;height:36px"></x-shape>
+<div class="card" style="flex:1">
+<h3>Out: a structured order</h3>
+<div style="background:#14213D;border-radius:12px;padding:20px">
+<p style="font-family:'Courier New',monospace;font-size:24px;color:#D9E2EC;line-height:1.5">valuation: 28.0<br>price_target: 29.0<br>Sell 1000, limit 29.50</p>
+</div>
+</div>
+</div>
+<p class="src">Source: Lopez-Lira, Sections 2.2.4, 2.2.6, 2.2.8 to 2.2.12, and Figure 1</p>
+<aside>Each round, each agent receives a message with the market state (user prompt, Section 2.2.4): last price, round number, the order book, its own cash and shares, five rounds of history, and dividend and interest information (Sections 2.2.8–2.2.12). It must answer in a fixed format (TradeDecisionSchema, Section 2.2.6): a valuation, a price target, a list of orders, and reasoning. The example is from Figure 1: a speculator values the stock at 28, expects 29, and sells 1,000 shares with a 29.50 limit. The model: “GPT-4o as the decision-making engine” (Section 3). The paper does not state which GPT-4o version or what temperature was used.</aside>
+</section>

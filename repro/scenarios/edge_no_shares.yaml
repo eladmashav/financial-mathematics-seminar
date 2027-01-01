@@ -1,0 +1,11 @@
+name: edge_no_shares
+description: "Edge: sellers have zero shares and no short selling, buyers have cash"
+parameters:
+  NUM_ROUNDS: 10
+  INITIAL_PRICE: 28.0
+  AGENT_PARAMS:
+    allow_short_selling: false
+    agent_composition: {buy_trader: 2, sell_trader: 2}
+    type_specific_params:
+      buy_trader: {initial_cash: 1000000.0, initial_shares: 0}
+      sell_trader: {initial_cash: 1000000.0, initial_shares: 0}

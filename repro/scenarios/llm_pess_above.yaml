@@ -1,0 +1,15 @@
+name: llm_pess_above
+description: "Paper infinite-horizon test, start 56, 2 pessimistic instead of 2 optimistic"
+parameters:
+  RANDOM_SEED: 42
+  NUM_ROUNDS: 15
+  INFINITE_ROUNDS: true
+  INITIAL_PRICE: 56.0
+  FUNDAMENTAL_INFO_MODE: process_only
+  AGENT_PARAMS:
+    allow_short_selling: false
+    initial_cash: 1000000.0
+    initial_shares: 10000
+    agent_composition: {default: 2, pessimistic: 2, market_maker: 2, speculator: 2}
+    type_specific_params:
+      market_maker: {initial_cash: 20000000.0, initial_shares: 200000}

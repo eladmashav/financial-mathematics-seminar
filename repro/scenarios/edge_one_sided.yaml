@@ -1,0 +1,7 @@
+name: edge_one_sided
+description: "Edge: only buyers, nobody sells"
+parameters:
+  NUM_ROUNDS: 10
+  INITIAL_PRICE: 28.0
+  AGENT_PARAMS:
+    agent_composition: {buy_trader: 4}

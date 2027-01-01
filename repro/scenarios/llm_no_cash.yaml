@@ -1,0 +1,13 @@
+name: llm_no_cash
+description: "Edge with GPT-4o: start 14 (cheap), all agents have zero cash"
+parameters:
+  RANDOM_SEED: 42
+  NUM_ROUNDS: 10
+  INFINITE_ROUNDS: true
+  INITIAL_PRICE: 14.0
+  FUNDAMENTAL_INFO_MODE: process_only
+  AGENT_PARAMS:
+    allow_short_selling: false
+    initial_cash: 0.0
+    initial_shares: 10000
+    agent_composition: {default: 4}

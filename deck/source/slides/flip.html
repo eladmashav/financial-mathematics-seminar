@@ -1,0 +1,37 @@
+<section id="flip" class="alt foot">
+<p class="eyebrow">STAGE 1 · NO AI · THE MAIN EXPERIMENT</p>
+<h2>One line of code flips the result</h2>
+<div class="row" style="gap:64px;align-items:flex-end">
+<div class="col" style="flex:0.9;align-self:center">
+<ul class="bul" style="font-size:40px">
+<li>Same experiment, no AI at all</li>
+<li>From 56: only 21% of gap closed</li>
+<li>From 14: 64% of gap closed</li>
+<li>Midpoint rule: result flips</li>
+</ul>
+</div>
+<div class="col" style="flex:1.1">
+<div style="display:flex;flex-direction:row;gap:40px;margin-bottom:24px">
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><div style="width:28px;height:28px;background:#C8692A;border-radius:4px"></div><p style="font-size:26px;color:#14213D">Start at 56</p></div>
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><div style="width:28px;height:28px;background:#2E6DA4;border-radius:4px"></div><p style="font-size:26px;color:#14213D">Start at 14</p></div>
+</div>
+<div style="display:flex;flex-direction:row;gap:96px;align-items:flex-end;border-bottom:2px solid #9AA5B4;padding:0 40px">
+<div style="display:flex;flex-direction:row;gap:6px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:130px"><p style="font-size:30px;font-weight:700;color:#14213D">21%</p><div style="width:110px;height:111px;background:#C8692A;border-radius:4px 4px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:130px"><p style="font-size:30px;font-weight:700;color:#14213D">64%</p><div style="width:110px;height:340px;background:#2E6DA4;border-radius:4px 4px 0 0"></div></div>
+</div>
+<div style="display:flex;flex-direction:row;gap:6px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:130px"><p style="font-size:30px;font-weight:700;color:#14213D">57%</p><div style="width:110px;height:302px;background:#C8692A;border-radius:4px 4px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:130px"><p style="font-size:30px;font-weight:700;color:#14213D">36%</p><div style="width:110px;height:189px;background:#2E6DA4;border-radius:4px 4px 0 0"></div></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;gap:96px;padding:12px 40px 0 40px">
+<p style="width:266px;text-align:center;font-size:26px;color:#14213D">Code rule (ask)</p>
+<p style="width:266px;text-align:center;font-size:26px;color:#14213D">Midpoint rule</p>
+</div>
+<p class="label" style="margin-top:8px">Share of the gap to 28 closed after 15 rounds</p>
+</div>
+</div>
+<p class="src">Our runs, 3 Dec 2026: 4 gap_trader, 2 mean_reversion, 2 market makers (20x capital), 15 rounds, infinite horizon. Final prices: 50.13 / 23.03 / 40.07 / 19.00</p>
+<aside>Same setup as the main experiment (15 rounds, infinite horizon, no short selling, market makers with 20x capital), but instead of GPT-4o we used rule-based traders that already exist in the author’s code: 4 gap traders, 2 mean-reversion traders and 2 deterministic market makers. With the original rule: from 56 the price reached 50.13, closing only 21% of the gap; from 14 it reached 23.03, closing 64%. That is the paper’s asymmetry, with no AI at all. Then we changed one line: with no trade, the price is the midpoint between best bid and best ask. Same traders: from 56 to 40.07 (57%), from 14 to 19.00 (36%). The direction flipped. Rounds without a trade: 13 and 10 of 15 under the original rule, 10 and 10 under the midpoint rule. The code was restored afterwards.</aside>
+</section>

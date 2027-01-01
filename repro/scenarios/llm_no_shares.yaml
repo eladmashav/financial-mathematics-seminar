@@ -1,0 +1,13 @@
+name: llm_no_shares
+description: "Edge with GPT-4o: start 56 (expensive), all agents have zero shares"
+parameters:
+  RANDOM_SEED: 42
+  NUM_ROUNDS: 10
+  INFINITE_ROUNDS: true
+  INITIAL_PRICE: 56.0
+  FUNDAMENTAL_INFO_MODE: process_only
+  AGENT_PARAMS:
+    allow_short_selling: false
+    initial_cash: 1000000.0
+    initial_shares: 0
+    agent_composition: {default: 4}

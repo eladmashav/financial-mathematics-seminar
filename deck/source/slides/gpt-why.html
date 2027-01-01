@@ -1,0 +1,25 @@
+<section id="gpt-why" class="foot">
+<p class="eyebrow">STAGE 2 · GPT-4o AT 56</p>
+<h2>At a high price, there is no market at all</h2>
+<div class="row">
+<div class="col" style="flex:1.3">
+<ul class="bul">
+<li>Everyone values it at 28–48</li>
+<li>Everyone only wants to sell</li>
+<li>Zero buy orders in 15 rounds</li>
+<li>“The price” is an asking price</li>
+</ul>
+</div>
+<div class="col" style="align-items:center;gap:16px">
+<div style="background:#FBFBF8;border:4px solid #14213D;border-radius:20px;padding:28px;width:380px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:28px;text-align:center;color:#14213D;font-weight:700">Order book, round 15</p>
+<div style="background:#F2D3BE;border-radius:8px;padding:8px"><p style="font-size:26px;text-align:center;color:#14213D">Ask 50.0</p></div>
+<div style="background:#F2D3BE;border-radius:8px;padding:8px"><p style="font-size:26px;text-align:center;color:#14213D">Ask 49.5</p></div>
+<div style="background:#F2D3BE;border-radius:8px;padding:8px"><p style="font-size:26px;text-align:center;color:#14213D">Ask 49.0</p></div>
+<div style="border:3px dashed #9AA5B4;border-radius:8px;padding:8px"><p style="font-size:26px;text-align:center;color:#6B7585">Bids: none</p></div>
+</div>
+</div>
+</div>
+<p class="src">Source: structured_decisions.csv and order_data.csv of our run. Decisions: 141 sell, 31 hold, 0 buy. Even the optimists valued it at 40 or 48</p>
+<aside>This explains why the price “does not fall”: nobody wants to buy. Default agents, speculators and market makers valued the stock at exactly 28, the optimists at 40 or 48. All below 56, so all tried to sell. No buyers means no trades, and the “price” is just the cheapest ask, per the rule in the code. It only falls when a seller lowers its ask, which happens slowly. In round 1 it jumped to 50.4 because market sell orders that found no buyer turned into limit orders at 90% of the price. So the paper’s “fails to converge” is not a bubble in the sense of buyers overpaying. It is a market with no buyers. That is also why the midpoint rule makes no difference here: with no bids there is no midpoint.</aside>
+</section>

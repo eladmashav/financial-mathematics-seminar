@@ -1,0 +1,32 @@
+<section id="market" class="alt foot">
+<p class="eyebrow">HOW IT WORKS · THE MARKET</p>
+<h2>A small stock market, in rounds</h2>
+<div class="row">
+<div class="col" style="flex:1.1">
+<ul class="bul">
+<li>One stock, eight traders</li>
+<li>Each round: buy and sell orders</li>
+<li>An order book matches them</li>
+<li>No short selling, no fees</li>
+</ul>
+</div>
+<div class="col" style="align-items:center;gap:24px">
+<div style="display:flex;flex-direction:row;gap:28px;align-items:center">
+<div style="background:#2E6DA4;border-radius:20px;padding:28px 36px;width:200px"><p style="color:#FAF7F0;font-family:'Rubik',Arial,sans-serif;font-weight:600;text-align:center;font-size:32px">Buyers</p></div>
+<x-shape kind="arrow-right" style="background:#14213D;width:80px;height:40px"></x-shape>
+<div style="background:#FBFBF8;border:4px solid #14213D;border-radius:20px;padding:24px;width:220px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;text-align:center;color:#14213D;font-weight:700">Order book</p>
+<div style="background:#F2D3BE;border-radius:8px;padding:6px"><p style="font-size:24px;text-align:center;color:#14213D">Ask 29.5</p></div>
+<div style="background:#F2D3BE;border-radius:8px;padding:6px"><p style="font-size:24px;text-align:center;color:#14213D">Ask 29.0</p></div>
+<div style="background:#CFE2F3;border-radius:8px;padding:6px"><p style="font-size:24px;text-align:center;color:#14213D">Bid 28.5</p></div>
+<div style="background:#CFE2F3;border-radius:8px;padding:6px"><p style="font-size:24px;text-align:center;color:#14213D">Bid 28.0</p></div>
+</div>
+<x-shape kind="arrow-left" style="background:#14213D;width:80px;height:40px"></x-shape>
+<div style="background:#B4561B;border-radius:20px;padding:28px 36px;width:200px"><p style="color:#FAF7F0;font-family:'Rubik',Arial,sans-serif;font-weight:600;text-align:center;font-size:32px">Sellers</p></div>
+</div>
+<p class="label">Prices for illustration only</p>
+</div>
+</div>
+<p class="src">Source: Lopez-Lira, Sections 2.1, 2.1.1, 2.2.10, 2.2.14 and 3</p>
+<aside>The mechanism: a “continuous double-auction market mechanism that processes orders in discrete trading rounds” (Section 2.1.1). Rounds are needed because the model takes time to answer. Within a round the submission order is randomized, then standard price-time priority. Market and limit orders; an unfilled market order becomes an aggressive limit order (Section 2.1). Rules: “Short selling is NOT allowed” (2.2.14), borrowing is not allowed (2.2.10), and “Transaction costs are set to zero” (Section 3). The main experiment has eight traders (Section 3.2.3).</aside>
+</section>

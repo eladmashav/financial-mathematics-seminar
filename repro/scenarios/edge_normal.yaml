@@ -1,0 +1,7 @@
+name: edge_normal
+description: "Control: buyers with cash, sellers with shares"
+parameters:
+  NUM_ROUNDS: 10
+  INITIAL_PRICE: 28.0
+  AGENT_PARAMS:
+    agent_composition: {buy_trader: 2, sell_trader: 2}

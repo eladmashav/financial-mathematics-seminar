@@ -1,0 +1,20 @@
+diff --git a/src/market/orders/order_book/order_book_queries.py b/src/market/orders/order_book/order_book_queries.py
+index 090c580..623961a 100644
+--- a/src/market/orders/order_book/order_book_queries.py
++++ b/src/market/orders/order_book/order_book_queries.py
+@@ -1,3 +1,4 @@
++import os
+ from typing import Optional, Dict, List
+ from market.orders.order import Order
+ 
+@@ -37,6 +38,10 @@ class OrderBookQueries:
+         elif self.buy_orders and not self.sell_orders:
+             return self.get_best_bid()
+         elif self.buy_orders and self.sell_orders:
++            # Seminar repro: optional midpoint rule for no-trade rounds.
++            # Default (unset) keeps the original behaviour (best ask).
++            if os.environ.get("NO_TRADE_PRICE_RULE", "ask").lower() == "midpoint":
++                return (self.get_best_ask() + self.get_best_bid()) / 2
+             return self.get_best_ask()
+         return 0.0
+ 

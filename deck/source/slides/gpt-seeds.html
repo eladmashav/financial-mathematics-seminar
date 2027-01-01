@@ -1,0 +1,28 @@
+<section id="gpt-seeds" class="alt foot">
+<p class="eyebrow">STAGE 3 · GPT-4o · FIVE SEEDS, TEMPERATURE 0.7</p>
+<h2>Run it again and again: a different answer each time</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1.1">
+<ul class="bul" style="font-size:40px">
+<li>Average: 23% vs 52%</li>
+<li>Huge spread between runs</li>
+<li>Twice jumped from 14 to 29.5</li>
+<li>Difference not significant (p≈0.31)</li>
+</ul>
+</div>
+<div class="col" style="gap:24px">
+<div class="card">
+<h3 style="color:#B4561B">Start at 56</h3>
+<p style="font-size:30px">Gap closed: 9%, 21%, −6%, 41%, 48%</p>
+<p class="label">Mean final price 49.6, SD 6.3</p>
+</div>
+<div class="card">
+<h3 style="color:#2E6DA4">Start at 14</h3>
+<p style="font-size:30px">Gap closed: 24%, 5%, 111%, 10%, 111%</p>
+<p class="label">Mean final price 21.3, SD 7.5</p>
+</div>
+</div>
+</div>
+<p class="src">Our runs, 5 Dec 2026: GPT-4o, seeds 1–5, temperature 0.7 (src/run_sweep.py). Welch t-test on gap closed: t = 1.13, p = 0.31. Cost: $7.45</p>
+<aside>The paper’s experiment, five times for each starting price, with different seeds and temperature 0.7 so the model does not answer identically each time. On average, from 14 the market closed 52% of the gap and from 56 only 23%, the paper’s direction. But the spread is huge: from 56 outcomes ranged from a price that rose (−6%) to half the gap; from 14 three runs barely moved and two jumped to 29.5, above value. In one of them the jump from 14 to 29 happened in round 1 with no trade at all: someone asked 29, and the code recorded it as the price. With five runs per side, the difference in means is not statistically significant (Welch t-test, p ≈ 0.31). What would the paper have concluded had it happened to run seed 3?</aside>
+</section>

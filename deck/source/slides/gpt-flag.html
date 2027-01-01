@@ -1,0 +1,15 @@
+<section id="gpt-flag" class="alt foot">
+<p class="eyebrow">STAGE 2 · REPLICATION WITH GPT-4o</p>
+<h2>We ran GPT-4o. What came out?</h2>
+<table style="margin-top:40px;font-size:32px;color:#14213D;width:1664px">
+<tr><th style="width:18%">Start price</th><th style="width:28%">Paper says</th><th style="width:16%">Our final</th><th style="width:16%">Gap closed</th><th style="width:22%">Rounds, no trade</th></tr>
+<tr><td>56 (rich)</td><td>“Stays elevated”</td><td>49.00</td><td>25%</td><td>15 of 15</td></tr>
+<tr><td>14 (cheap)</td><td>“Clear convergence”</td><td>16.55</td><td>18%</td><td>2 of 15</td></tr>
+</table>
+<ul class="bul" style="margin-top:56px;font-size:40px">
+<li>Convergence from 14 not reproduced</li>
+<li>From 56: not a single trade</li>
+</ul>
+<p class="src">Our runs, 5 Dec 2026: gpt-4o-2024-11-20, temperature 0, seed 42, scenarios paper_price_discovery_above / below from the code; one run each, about $0.73 per run</p>
+<aside>We ran the paper’s two scenarios exactly as defined in the author’s code, with GPT-4o (gpt-4o-2024-11-20, temperature 0 and seed 42, the code defaults). Each run: 8 agents × 15 rounds = 120 model calls, no failures, no validation errors. From 56 the price reached 49.00, closing a quarter of the gap to 28. From 14 it reached only 16.55, closing 18%. We did not see “clear convergence”. This does not necessarily mean the paper is wrong: one run, and the model or code version may differ from what the author ran, and the paper gives no numbers to compare against. But the key number is the last column: from 56 there was not one trade in 15 rounds.</aside>
+</section>

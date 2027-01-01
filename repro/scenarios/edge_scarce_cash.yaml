@@ -1,0 +1,9 @@
+name: edge_scarce_cash
+description: "Edge: market buyers with very little cash vs ample sellers (cash runs out)"
+parameters:
+  NUM_ROUNDS: 10
+  INITIAL_PRICE: 28.0
+  AGENT_PARAMS:
+    agent_composition: {market_buyer: 2, sell_trader: 2}
+    type_specific_params:
+      market_buyer: {initial_cash: 1000.0, initial_shares: 0}

@@ -1,0 +1,14 @@
+<section id="edges" class="alt foot">
+<p class="eyebrow">STAGE 1 · NO AI · EDGE CASES</p>
+<h2>The market doesn’t break. But the price moves by itself.</h2>
+<table style="margin-top:40px;font-size:30px;color:#14213D;width:1664px">
+<tr><th style="width:30%">Setup</th><th style="width:14%">Trades</th><th style="width:16%">Final price</th><th style="width:40%">What happened</th></tr>
+<tr><td>Normal</td><td>Every round</td><td>29.72</td><td>Normal trading</td></tr>
+<tr><td>Buyers have no cash</td><td>0</td><td>25.32</td><td>Price falls 1% every round</td></tr>
+<tr><td>Sellers have no shares</td><td>0</td><td>30.93</td><td>Price rises 1% every round</td></tr>
+<tr><td>Buyers only</td><td>0</td><td>30.93</td><td>Same: rises without trading</td></tr>
+<tr><td>Buyers with little cash</td><td>3 rounds</td><td>25.32</td><td>No negative cash, no errors</td></tr>
+</table>
+<p class="src">10 rounds, start price 28, rule-based traders. Files: llm_trading_repro/scenarios/edge_*.yaml</p>
+<aside>Five scenarios of 10 rounds, starting price 28, with simple traders from the code: buy_trader tries to buy every round, sell_trader tries to sell. Why: to check the mechanism does not allow impossible things. Good news: no negative cash, no selling shares you do not own, no crashes, zero validation errors. The surprise: in three scenarios there was not a single trade, yet the price moved 1% every round, ending 10% away from where it started. Why? The traders quote 1% above or below the current price, and the code records the quote as “the price”. A price at which no share ever traded.</aside>
+</section>

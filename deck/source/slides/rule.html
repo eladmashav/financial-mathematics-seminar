@@ -1,0 +1,19 @@
+<section id="rule" class="foot">
+<p class="eyebrow">STAGE 1 · NO AI · WHY PRICE MOVES WITHOUT TRADING</p>
+<h2>“The price” is what the seller asks</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="card" style="flex:1">
+<h3>Price too high (56)</h3>
+<p>Cheapest seller: a trader asking <b>1% less</b></p>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px;margin-top:12px"><x-shape kind="arrow-down" style="background:#C8692A;width:48px;height:96px"></x-shape><p style="font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:700;color:#14213D">Falls 1% a round</p></div>
+</div>
+<div class="card" style="flex:1">
+<h3>Price too low (14)</h3>
+<p>Cheapest seller: a market maker asking <b>5% more</b></p>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px;margin-top:12px"><x-shape kind="arrow-up" style="background:#2E6DA4;width:48px;height:96px"></x-shape><p style="font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:700;color:#14213D">Rises 5% a round</p></div>
+</div>
+</div>
+<p class="lead" style="margin-top:40px">In both cases: zero trades in the first 10 rounds</p>
+<p class="src">Source: order_book_queries.py lines 33–41; gap_trader.py lines 95, 143; deterministic_market_maker.py line 11 (max spread 5%)</p>
+<aside>The heart of the finding. When there is no trade, the code records the cheapest seller’s asking price as “the price”. When the price is too high, the sellers are gap traders quoting 1% below the current price (gap_trader.py, line 143), so “the price” falls only 1% per round. When the price is too low, those traders want to buy, and the cheapest seller is the market maker asking up to 5% above (deterministic_market_maker.py, line 11), so “the price” rises 5% per round. In our data: 56 becomes 55.44 (−1%), and 14 becomes 14.70 (+5%). In the first 10 rounds there was no trade in either run (the mean-reversion trader needs 10 rounds of history before it acts, mean_reversion_trader.py, line 9). All of this movement is quotes, not trading.</aside>
+</section>

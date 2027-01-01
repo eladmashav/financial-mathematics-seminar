@@ -1,0 +1,7 @@
+run,scenario_name,model,temperature,seed,start_price,final_price,gap_closed_pct,no_trade_rounds_of_15,notes
+paper flagship above,paper_price_discovery_above,gpt-4o-2024-11-20,0,42,56,49.00,25,15,"0 buy decisions out of 172 (141 sell, 31 hold)"
+paper flagship below,paper_price_discovery_below,gpt-4o-2024-11-20,0,42,14,16.55,18,2,
+pessimists above,llm_pess_above,gpt-4o-2024-11-20,0,42,56,42.00,50,15,
+pessimists below,llm_pess_below,gpt-4o-2024-11-20,0,42,14,13.90,-1,1,
+edge no cash,llm_no_cash,gpt-4o-2024-11-20,0,42,14,14.00,,10 of 10,"GPT-4o chose Buy in 30/40 decisions with zero cash; orders dropped silently, no validation error"
+edge no shares,llm_no_shares,gpt-4o-2024-11-20,0,42,56,56.00,,10 of 10,"Hold in 40/40 decisions"
